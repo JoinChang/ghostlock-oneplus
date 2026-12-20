@@ -105,6 +105,7 @@ static const struct kernel_offsets known_offsets[] = {
 #include "vivoxfold3pro/offsets.h"
 #include "xperia1iv/offsets.h"
 #include "findx9pro/offsets.h"
+#include "yunluo/offsets.h"
 #include "vivox200ultra/offsets.h"
   { .uname_r = NULL }
 };
