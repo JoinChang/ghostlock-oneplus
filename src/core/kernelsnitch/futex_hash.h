@@ -202,6 +202,11 @@ uint32_t __futex_hash(futex_key_t *key, uint32_t futex_hashsize)
 unsigned long futex_hashsize = (unsigned long)-1;
 void futex_init(void)
 {
+    /* Matches futex_init() in the yunluo 5.10.198 kernel:
+     * roundup_pow_of_two(256 * popcount(cpu_possible_mask)) = 2048.
+     * (A clean collision group's 0x1280-grid solution is unique at
+     * hashsize 2048; groups containing timing false-hits have no
+     * solution at any size.) */
     futex_hashsize = SYSCHK(sysconf(_SC_NPROCESSORS_ONLN) * 256);
 }
 uint32_t futex_hash(size_t addr, size_t mm)

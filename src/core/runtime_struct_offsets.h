@@ -13,10 +13,73 @@ extern uint64_t p0_kimage_text_base;
 #undef KIMAGE_TEXT_BASE
 #define KIMAGE_TEXT_BASE p0_kimage_text_base
 
+/* ===== Symbol address offsets (device-specific)
+ * IMPORTANT: without this block, util.c/root.c/umh_root.c expand INIT_TASK,
+ * INIT_CRED, SELINUX_ENFORCING, ASHMEM_* etc. with target.h's compile-time
+ * OnePlus offsets — silently wrong on any other device.
+ * Fallback values below are the yunluo offsets (unused once active_offsets
+ * is selected, since every non-zero yunluo field wins). */
+#undef INIT_TASK_OFF
+#undef INIT_CRED_OFF
+#undef INIT_UTS_NS_OFF
+#undef EMPTY_ZERO_PAGE_OFF
+#undef ROOT_TASK_GROUP_OFF
+#undef SELINUX_ENFORCING_OFF
+#undef KPTR_RESTRICT_OFF
+#undef SELINUX_BLOB_SIZES_OFF
+#undef SECURITY_HOOK_HEADS_OFF
+#undef KMALLOC_CACHES_OFF
+#undef ANON_PIPE_BUF_OPS_OFF
+#undef ASHMEM_MISC_FOPS_OFF
+#undef ASHMEM_FOPS_OFF
+#undef ASHMEM_IOCTL_OFF
+#undef ASHMEM_COMPAT_IOCTL_OFF
+#undef ASHMEM_MMAP_OFF
+#undef ASHMEM_OPEN_OFF
+#undef ASHMEM_RELEASE_OFF
+#undef ASHMEM_SHOW_FDINFO_OFF
+#undef CONFIGFS_READ_ITER_OFF
+#undef CONFIGFS_BIN_WRITE_ITER_OFF
+#undef COPY_SPLICE_READ_OFF
+#undef NOOP_LLSEEK_OFF
+#undef SLIDE_NFULNL_LOGGER_OFF
+#undef SLIDE_LOGGERS_0_1_OFF
+#undef SLIDE_RANDOM_BOOT_ID_DATA_OFF
+#undef SLIDE_SYSCTL_BOOTID_OFF
 #undef SYSTEM_UNBOUND_WQ_OFF
 #undef CALL_USERMODEHELPER_EXEC_WORK_OFF
-#define SYSTEM_UNBOUND_WQ_OFF            _RSO_64(off_system_unbound_wq, 0)
-#define CALL_USERMODEHELPER_EXEC_WORK_OFF _RSO_64(off_call_usermodehelper_exec_work, 0)
+
+#define INIT_TASK_OFF          _RSO_64(off_init_task, 0x0278BEC0ULL)
+#define INIT_CRED_OFF          _RSO_64(off_init_cred, 0x027A0AE0ULL)
+#define INIT_UTS_NS_OFF        _RSO_64(off_init_uts_ns, 0x0278BC68ULL)
+#define EMPTY_ZERO_PAGE_OFF    _RSO_64(off_empty_zero_page, 0x0297B000ULL)
+#define ROOT_TASK_GROUP_OFF    _RSO_64(off_root_task_group, 0x02980040ULL)
+#define SELINUX_ENFORCING_OFF  _RSO_64(off_selinux_enforcing, 0x02A2FB98ULL)
+#define KPTR_RESTRICT_OFF      _RSO_64(off_kptr_restrict, 0x0277CDE8ULL)
+#define SELINUX_BLOB_SIZES_OFF _RSO_64(off_selinux_blob_sizes, 0x022E70B8ULL)
+#define SECURITY_HOOK_HEADS_OFF _RSO_64(off_security_hook_heads, 0x022E6A28ULL)
+#define KMALLOC_CACHES_OFF     _RSO_64(off_kmalloc_caches, 0x022E6560ULL)
+#define ANON_PIPE_BUF_OPS_OFF  _RSO_64(off_anon_pipe_buf_ops, 0x02152CE8ULL)
+/* 0 disables the UMH fops-redirect path (field is 0 for yunluo). */
+#define ASHMEM_MISC_FOPS_OFF   _RSO_64(off_ashmem_misc_fops, 0)
+#define ASHMEM_FOPS_OFF        _RSO_64(off_ashmem_fops, 0x022A49E0ULL)
+#define ASHMEM_IOCTL_OFF       _RSO_64(off_ashmem_ioctl, 0x01188E68ULL)
+#define ASHMEM_COMPAT_IOCTL_OFF _RSO_64(off_ashmem_compat_ioctl, 0x01189978ULL)
+#define ASHMEM_MMAP_OFF        _RSO_64(off_ashmem_mmap, 0x011899D8ULL)
+#define ASHMEM_OPEN_OFF        _RSO_64(off_ashmem_open, 0x01189C18ULL)
+#define ASHMEM_RELEASE_OFF     _RSO_64(off_ashmem_release, 0x01189CB8ULL)
+#define ASHMEM_SHOW_FDINFO_OFF _RSO_64(off_ashmem_show_fdinfo, 0x01189DDCULL)
+#define CONFIGFS_READ_ITER_OFF      _RSO_64(off_configfs_read_iter, 0x006844C8ULL)
+#define CONFIGFS_BIN_WRITE_ITER_OFF _RSO_64(off_configfs_bin_write_iter, 0x00684740ULL)
+/* No copy_splice_read on 5.10; 0 keeps the slot as KIMAGE base (unused). */
+#define COPY_SPLICE_READ_OFF   _RSO_64(off_copy_splice_read, 0)
+#define NOOP_LLSEEK_OFF        _RSO_64(off_noop_llseek, 0x00542594ULL)
+#define SLIDE_NFULNL_LOGGER_OFF       _RSO_64(off_slide_nfulnl_logger, 0x027813A0ULL)
+#define SLIDE_LOGGERS_0_1_OFF         _RSO_64(off_slide_loggers_0_1, 0x027812D8ULL)
+#define SLIDE_RANDOM_BOOT_ID_DATA_OFF _RSO_64(off_slide_boot_id, 0x02A4EBB5ULL)
+#define SLIDE_SYSCTL_BOOTID_OFF       _RSO_64(off_slide_boot_id, 0x02A4EBB5ULL)
+#define SYSTEM_UNBOUND_WQ_OFF            _RSO_64(off_system_unbound_wq, 0x02779E08ULL)
+#define CALL_USERMODEHELPER_EXEC_WORK_OFF _RSO_64(off_call_usermodehelper_exec_work, 0x00165CE4ULL)
 
 #undef FAKE_TASK_PRIO_OFF
 #undef FAKE_TASK_NORMAL_PRIO_OFF

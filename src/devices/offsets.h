@@ -36,6 +36,16 @@ struct kernel_offsets {
   uint32_t waiter_compact;
   uint64_t kimage_text_base;
 
+  /* Per-device exploit tuning (0 = upstream default in common.h). */
+  uint32_t mm_struct_sz;       /* sizeof(struct mm_struct) */
+  uint32_t ksnitch_collisions; /* KernelSnitch collision count */
+  uint32_t skb_reclaim_sends;  /* 64KB skb segments per reclaim socket */
+  uint32_t skb_warmup_segs;    /* warmup skb segments before base slab free */
+  uint32_t reclaim_sockets;    /* reclaim socketpairs (max RECLAIM_SOCKETS_MAX) */
+  uint32_t reclaim_sndbuf;     /* SO_SNDBUF per reclaim socket */
+  uint32_t tail_pages;         /* extra mm_struct slabs kept full after base */
+  uint32_t kaslr_perf_slide;   /* 1 = derive KASLR slide from perf samples */
+
   /* Per-kernel-version file_operations field offsets.
    * 0 = use target.h default (6.12 layout with fop_flags).
    * 5.10/6.1/6.6 lack fop_flags; 6.6 also lacks iterate_shared, shifting
@@ -105,6 +115,7 @@ static const struct kernel_offsets known_offsets[] = {
 #include "vivoxfold3pro/offsets.h"
 #include "xperia1iv/offsets.h"
 #include "findx9pro/offsets.h"
+#include "yunluo/offsets.h"
 #include "vivox200ultra/offsets.h"
   { .uname_r = NULL }
 };
